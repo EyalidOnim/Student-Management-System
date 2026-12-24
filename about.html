@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block header_text %}ABOUT THE DEVELOPMENT TEAM{% endblock header_text %}
+{% block title %}
+About Us
+{% endblock title %}
+{% block about %}
+menu-active
+{% endblock about %}
+
+{% block style %}
+<style>
+  .profile-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #dc3545;
+  }
+  .developer-name {
+    font-size: 1.25rem;
+    font-weight: 800 !important; /* Forces a much bolder look */
+    color: #212529;
+  }
+</style>
+{% endblock style %}
+
+{% block body %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      
+      <div class="card shadow-sm mb-4 border-0 bg-light">
+        <div class="card-body text-center p-5">
+          <h2 class="text-danger font-weight-bold mb-3">About The Project</h2>
+          <hr class="w-25 mx-auto border-danger" style="border-width: 3px;">
+          <p class="lead mt-4 text-dark font-weight-normal">
+            This <strong>Student Attendance Management System</strong> is a comprehensive software application developed under the 
+            <strong>Department of Computer Science and Engineering (CSE)</strong> at the 
+            <a href="https://uctc.edu.bd" target="_blank" class="text-danger font-weight-bold">University of Creative Technology Chittagong (UCTC)</a>.
+          </p>
+          <div class="badge badge-danger px-3 py-2 mt-2">
+            Reference Course: Database Management System (DBMS)
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-5 mb-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-header bg-dark text-white font-weight-bold">
+              <i class="fa fa-graduation-cap text-danger mr-2"></i> Academic Supervision
+            </div>
+            <div class="card-body p-4 text-left">
+              <div class="text-center mb-3">
+                <img src="static/images/fariha.png" alt="Fariha Haq" class="profile-img" onerror="this.src='static/images/logo.jpeg';">
+              </div>
+              <h5 class="developer-name text-left mb-1">Fariha Haq</h5>
+              <p class="text-muted mb-3 font-italic text-left">Lecturer</p>
+              <p class="card-text text-secondary text-left">
+                Department of Computer Science and Engineering<br>
+                University of Creative Technology Chittagong<br>
+                <a href="https://www.uctc.ac.bd/profile/2502015" target="_blank" class="text-danger font-weight-bold mt-2 d-inline-block">Profile at uctc.edu.bd</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-7 mb-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-header bg-dark text-white font-weight-bold">
+              <i class="fa fa-code text-danger mr-2"></i> Development Team
+            </div>
+            <div class="card-body p-4 text-left">
+              
+              <div class="developer-profile mb-4">
+                <div class="row align-items-center">
+                  <div class="col-sm-3 text-center mb-2 mb-sm-0">
+                    <img src="static/images/onim.png" alt="Md. Eyalid Onim" class="profile-img" onerror="this.src='static/images/logo.jpeg';">
+                  </div>
+                  <div class="col-sm-9 text-left">
+                    <h5 class="developer-name text-left mb-1">Md. Eyalid Onim</h5>
+                    <p class="text-muted mb-3 font-italic text-left">Lead Developer</p>
+                    <ul class="list-unstyled text-secondary pl-0 mt-1 text-left">
+                      <li><strong>ID:</strong> 240311012</li>
+                      <li><strong>Batch:</strong> 14th Batch</li>
+                      <li><strong>Semester:</strong> 5th (R1)r</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              
+              <hr class="border-light">
+
+              <div class="developer-profile mt-3">
+                <div class="row align-items-center">
+                  <div class="col-sm-3 text-center mb-2 mb-sm-0">
+                    <img src="static/images/inna.jpeg" alt="Nafisa Binta Yusuf Inna" class="profile-img" onerror="this.src='static/images/logo.jpeg';">
+                  </div>
+                  <div class="col-sm-9 text-left">
+                    <h5 class="developer-name text-left mb-1">Nafisa Binta Yusuf Inna</h5>
+                    <p class="text-muted mb-3 font-italic text-left">Associate Developer</p>
+                    <ul class="list-unstyled text-secondary pl-0 mt-1 text-left">
+                      <li><strong>ID:</strong> 240311014</li>
+                      <li><strong>Batch:</strong> 14th Batch</li>
+                      <li><strong>Semester:</strong> 5th (R1)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock body %}
