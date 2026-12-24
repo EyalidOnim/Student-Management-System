@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>{% block title %}{% endblock title %}</title>
+  <meta content="UCTC Student Management System" name="description">
+  <meta content="UCTC, SMS, Attendance, Database, Student" name="keywords">
+
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Raleway:300,400,500,700,800" rel="stylesheet">
+
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/venobox/venobox.css" rel="stylesheet">
+  <link href="static/assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <link href="static/assets/css/style.css" rel="stylesheet">
+
+  <style>
+    /* Global Dynamic Typewriter Cursor Animation Matrix */
+    .typewriter-container {
+      display: inline-block;
+    }
+    .typewriter-text {
+      overflow: hidden;
+      border-right: .15em solid #dc3545; /* Crimson cursor line */
+      white-space: nowrap;
+      margin: 0 auto;
+      letter-spacing: .05em;
+      display: inline-block;
+      animation: 
+        typing 3.5s steps(30, end),
+        blink-caret .75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: #dc3545; }
+    }
+  </style>
+  {% block style %}{% endblock style %}
+</head>
+
+<body>
+
+  <header id="header">
+    <div class="container">
+      <div id="logo" class="pull-left">
+        <a href="/" class="scrollto"><img src="static/images/logo.jpeg" alt="UCTC">UCTC</a>
+      </div>
+
+      <nav id="nav-menu-container">
+        <ul class="nav-menu">
+          <li class="{% block home %}{% endblock home %}"><a href="/">Home</a></li>
+          
+          {% if current_user.is_authenticated and current_user.role == 'faculty' %}
+            <li><a href="/addstudent">Add Students</a></li>
+            <li><a href="/addattendance">Attendance</a></li>
+            <li><a href="/department">Department</a></li>
+            <li><a href="/triggers">Records</a></li>
+          {% endif %}
+          
+          <li><a href="/studentdetails">Student Details</a></li>
+          <li><a href="/search">Search</a></li>
+          <li><a href="/about">About</a></li>
+
+          {% if current_user.is_authenticated %}
+            <li class="buy-tickets"><a href="#">Welcome {{current_user.username}} ({{current_user.role.upper()}})</a></li>
+            <li class="buy-tickets"><a href="/logout">Logout</a></li>
+          {% else %}
+            <li class="buy-tickets"><a href="/signup">Signin</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="intro" style="height: 40vh !important; min-height: 350px;">
+    <div class="intro-container" data-aos="zoom-in" data-aos-delay="100">
+      <h1 class="mb-1 pb-0" style="font-size: 2.2rem;">Welcome To</h1>
+      
+      <p class="mb-4 pb-0" style="font-size: 1.4rem; font-weight: 700;">
+        <span class="typewriter-container">
+          <span class="typewriter-text">
+            {% block header_text %}STUDENT MANAGEMENT SYSTEM{% endblock header_text %}
+          </span>
+        </span>
+      </p>
+      <a href="/about" class="about-btn scrollto">View More Details</a>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container mt-4 pt-4">
+      {% with messages=get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
+              {{message}}
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block body %}{% endblock body %}
+    </div>
+  </main>
+
+  <a href="#" class="back-to-top"><i class="fa fa-angle-up"></i></a>
+
+  <footer id="footer" class="mt-5 pt-4 border-top bg-light text-secondary" style="clear: both; position: relative; z-index: 10;">
+    <div class="container text-center py-2" style="font-family: 'Open Sans', sans-serif;">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          
+          <div class="mb-3">
+            <span class="badge badge-dark px-3 py-1" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+              REGISTRY ID: UCTC-CSE-315-PROD-2026
+            </span>
+          </div>
+
+          <p class="mb-2 text-dark" style="font-size: 0.9rem; line-height: 1.6;">
+            <strong>Reference Course:</strong> Database Management System & Laboratory<span class="text-danger font-weight-bold">(CSE-315 & CSE-316)</span>
+            <br>
+            <span class="text-muted" style="font-size: 0.85rem;">
+              Core Engineering by Lead Developer <strong>Md. Eyalid Onim</strong> &amp; Associate Developer<strong>Nafisa Binta Yusuf Inna</strong> 
+              under the supervision of <strong>Fariha Haq</strong> (Lecturer, Dept. of CSE).
+            </span>
+          </p>
+
+          <hr class="w-25 mx-auto my-2" style="border-top: 1px solid rgba(0,0,0,0.1);">
+
+          <p class="mb-1 text-dark font-weight-bold" style="font-size: 0.85rem; letter-spacing: 0.3px;">
+            &copy; 2026 University of Creative Technology Chittagong. <br> Department of Computer Science & Engineering.
+          </p>
+          <p class="mb-0 text-danger font-weight-bold small" style="letter-spacing: 0.5px;">
+            ALL ENGINEERING RIGHTS RESERVED &bull; OPEN-SOURCE ACADEMIC BUILD
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="static/assets/vendor/jquery/jquery.min.js"></script>
+  <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="static/assets/vendor/jquery.easing/jquery.easing.min.js"></script>
+  <script src="static/assets/vendor/php-email-form/validate.js"></script>
+  <script src="static/assets/vendor/venobox/venobox.min.js"></script>
+  <script src="static/assets/vendor/owl.carousel/owl.carousel.min.js"></script>
+  <script src="static/assets/vendor/superfish/superfish.min.js"></script>
+  <script src="static/assets/vendor/hoverIntent/hoverIntent.js"></script>
+  <script src="static/assets/vendor/aos/aos.js"></script>
+  <script src="static/assets/js/main.js"></script>
+
+</body>
+</html>

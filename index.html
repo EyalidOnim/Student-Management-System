@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock title %}
+{% block home %}menu-active{% endblock home %}
+
+{% block header_text %}UCTC STUDENT MANAGEMENT SYSTEM{% endblock header_text %}
+
+{% block style %}
+<style>
+  .stat-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 8px;
+  }
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15) !important;
+  }
+  .icon-box-shape {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+{% endblock style %}
+
+{% block body %}
+<div class="container my-4">
+  <div class="row mb-4">
+    <div class="col-12 text-left">
+      <h3 class="text-dark font-weight-bold">System Overview Dashboard</h3>
+      <p class="text-muted">Real-time infrastructure database metrics summary.</p>
+      <hr>
+    </div>
+  </div>
+
+  <div class="row">
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card stat-card shadow-sm border-0 border-left border-danger" style="border-width: 4px !important;">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <h6 class="text-uppercase text-muted font-weight-bold mb-1" style="font-size: 0.8rem; letter-spacing: 1px;">Students Enrolled</h6>
+              <h2 class="font-weight-bold text-dark mb-0">{{ student_count }}</h2>
+            </div>
+            <div class="icon-box-shape bg-light text-danger">
+              <i class="fa fa-users fa-2x"></i>
+            </div>
+          </div>
+          <div class="mt-3">
+            <a href="/studentdetails" class="small text-danger font-weight-bold text-decoration-none">View Records Directory &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card stat-card shadow-sm border-0 border-left border-dark" style="border-width: 4px !important;">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <h6 class="text-uppercase text-muted font-weight-bold mb-1" style="font-size: 0.8rem; letter-spacing: 1px;">Faculty / Admin</h6>
+              <h2 class="font-weight-bold text-dark mb-0">{{ faculty_count }}</h2>
+            </div>
+            <div class="icon-box-shape bg-light text-dark">
+              <i class="fa fa-user-circle fa-2x"></i>
+            </div>
+          </div>
+          <div class="mt-3">
+            <span class="small text-muted font-weight-bold">Registered Officials</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card stat-card shadow-sm border-0 border-left border-danger" style="border-width: 4px !important;">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <h6 class="text-uppercase text-muted font-weight-bold mb-1" style="font-size: 0.8rem; letter-spacing: 1px;">Departments / Branches</h6>
+              <h2 class="font-weight-bold text-dark mb-0">{{ dept_count }}</h2>
+            </div>
+            <div class="icon-box-shape bg-light text-danger">
+              <i class="fa fa-university fa-2x"></i>
+            </div>
+          </div>
+          <div class="mt-3">
+            <span class="small text-muted font-weight-bold">Academic Disciplines</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card stat-card shadow-sm border-0 border-left border-dark" style="border-width: 4px !important;">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <h6 class="text-uppercase text-muted font-weight-bold mb-1" style="font-size: 0.8rem; letter-spacing: 1px;">Account Status</h6>
+              {% if current_user.is_authenticated %}
+                <h2 class="font-weight-bold text-success mb-0">Active</h2>
+              {% else %}
+                <h2 class="font-weight-bold text-danger mb-0">Inactive</h2>
+              {% endif %}
+            </div>
+            <div class="icon-box-shape bg-light text-dark">
+              <i class="fa fa-key fa-2x"></i>
+            </div>
+          </div>
+          <div class="mt-3">
+            {% if current_user.is_authenticated %}
+              <span class="small text-success font-weight-bold"><i class="fa fa-circle text-success mr-1"></i> Logged In Session</span>
+            {% else %}
+              <a href="/login" class="small text-danger font-weight-bold text-decoration-none">Authenticate Now &rarr;</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card bg-dark text-white border-0 shadow-sm p-4">
+        <div class="row align-items-center">
+          <div class="col-12 text-left">
+            <h4 class="font-weight-bold text-danger mb-2">University of Creative Technology Chittagong (UCTC)</h4>
+            <p class="text-light opacity-75 mb-0" style="line-height: 1.6;">
+              Situated in Chittagong, Bangladesh, the <strong>University of Creative Technology Chittagong (UCTC)</strong> is an esteemed institution dedicated to fostering academic excellence and inventive engineering leadership. Serving a diverse, growing body of technical students, UCTC blends state-of-the-art database management infrastructures with intensive professional instruction across fields like Computer Science and Engineering to empower the country’s next generation of tech innovators.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock body %}

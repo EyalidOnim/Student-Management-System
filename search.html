@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+{% block title %}Search Student Records{% endblock title %}
+
+{% block header_text %}REALTIME DATABASE ARCHIVE SEARCH{% endblock header_text %}
+
+{% block style %}
+<style>
+  /* Centered Modern Search Engine Input Group Box */
+  .search-master-container {
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+  }
+  .custom-search-input {
+    border: 2px solid #ced4da;
+    border-radius: 30px 0 0 30px !important;
+    height: 52px;
+    padding-left: 25px;
+    font-size: 1.1rem;
+  }
+  .custom-search-input:focus {
+    border-color: #dc3545;
+    box-shadow: none;
+  }
+  .custom-search-btn {
+    border-radius: 0 30px 30px 0 !important;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    width: 90px;
+    height: 52px;
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+  }
+  .custom-search-btn:hover {
+    background-color: #bd2130;
+    color: white;
+  }
+
+  /* Sleek Profile Ledger Cards Grid System */
+  .result-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: #ffffff;
+    border: 1px solid rgba(0,0,0,0.08);
+    height: 100%;
+  }
+  .result-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1) !important;
+  }
+  .card-icon-header {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+  .data-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #6c757d;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+  .data-value {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 12px;
+  }
+</style>
+{% endblock style %}
+
+{% block body %}
+<div class="container my-5">
+
+  <div class="row">
+    <div class="col-12 text-center">
+      <h3 class="text-dark font-weight-bold mb-2">Profile Search Engine</h3>
+      <p class="text-muted mb-4">Query verified archival records via unique student identity keys.</p>
+      
+      <div class="search-master-container">
+        <form action="/search" method="post" class="input-group">
+          <input type="text" name="roll" class="form-control custom-search-input" placeholder="Search by Student ID..." required autocomplete="off">
+          <div class="input-group-append">
+            <button type="submit" class="btn custom-search-btn">
+              <i class="fa fa-search"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  {% if query %}
+  <div class="row">
+    
+    <div class="col-lg-4 col-md-6 mb-4">
+      <div class="card result-card shadow-sm border-0 border-top border-danger" style="border-width: 4px !important;">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center mb-4">
+            <div class="card-icon-header bg-light text-danger mr-3">
+              <i class="fa fa-graduation-cap"></i>
+            </div>
+            <h5 class="font-weight-bold mb-0 text-dark">Student Details</h5>
+          </div>
+          
+          <div class="data-label">Student ID</div>
+          <div class="data-value text-danger font-weight-bold">{{ query.rollno }}</div>
+          
+          <div class="data-label">Full Name</div>
+          <div class="data-value text-capitalize">{{ query.sname }}</div>
+          
+          <div class="data-label">Semester</div>
+          <div class="data-value">Semester {{ query.sem }}</div>
+          
+          <div class="data-label">Department / Branch</div>
+          <div class="data-value mb-0">{{ query.branch }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 mb-4">
+      <div class="card result-card shadow-sm border-0 border-top border-dark" style="border-width: 4px !important;">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center mb-4">
+            <div class="card-icon-header bg-light text-dark mr-3">
+              <i class="fa fa-user"></i>
+            </div>
+            <h5 class="font-weight-bold mb-0 text-dark">Personal Details</h5>
+          </div>
+          
+          <div class="data-label">Gender</div>
+          <div class="data-value text-capitalize">{{ query.gender }}</div>
+          
+          <div class="data-label">Email Number</div>
+          <div class="data-value" style="word-break: break-all;">{{ query.email }}</div>
+          
+          <div class="data-label">Phone Number</div>
+          <div class="data-value">{{ query.number }}</div>
+          
+          <div class="data-label">Address</div>
+          <div class="data-value mb-0 text-capitalize">{{ query.address }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-12 mb-4">
+      <div class="card result-card shadow-sm border-0 border-top border-danger" style="border-width: 4px !important;">
+        <div class="card-body p-4 d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex align-items-center mb-3">
+              <div class="card-icon-header bg-light text-danger mr-3">
+                <i class="fa fa-calendar-check-o"></i>
+              </div>
+              <h5 class="font-weight-bold mb-0 text-dark">Attendance Status</h5>
+            </div>
+            
+            <div class="data-label">Current Standing Ledger</div>
+            <p class="text-muted small mb-4">Verified systemic calculation of matching presence metrics within database logs.</p>
+          </div>
+          
+          <div class="bg-light text-center rounded py-4 px-3 border mb-2">
+            <h6 class="text-uppercase text-secondary font-weight-bold mb-1" style="font-size: 0.75rem; letter-spacing: 1px;">Calculated Standings</h6>
+            <h1 class="font-weight-bold text-danger mb-0" style="font-size: 2.8rem;">
+              {{ att_record.attendance if att_record else '0' }}%
+            </h1>
+          </div>
+          
+          <div class="text-center mt-2">
+            <span class="badge badge-success px-3 py-2" style="font-size: 0.8rem;">
+              <i class="fa fa-check-circle mr-1"></i> Synchronized Live
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  {% endif %}
+
+</div>
+{% endblock body %}
